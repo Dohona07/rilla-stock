@@ -4,29 +4,42 @@
 <div class="page-body">
     <div class="container-xl">
         
-<div class="row align-items-center mb-4">
-    <div class="col-12 col-md-6 mb-3 mb-md-0">
-        <h1 class="page-title m-0" style="color: #6d4c41; font-weight: 600;">
-            <i class="ti ti-package me-2"></i> Master Data Produk
-        </h1>
-        <div class="text-muted small mt-1">Kelola daftar koleksi kerajinan Macramé kamu di sini.</div>
-    </div>
-    
-    <div class="col-12 col-md-6 d-flex justify-content-md-end align-items-center gap-2">
-        <a href="{{ route('produk.export.excel') }}" class="btn btn-success d-inline-flex align-items-center">
-            <i class="ti ti-file-spreadsheet me-2"></i> Export Excel
-        </a>
-        
-        <a href="{{ route('produk.export.pdf') }}" class="btn btn-danger d-inline-flex align-items-center me-md-2">
-            <i class="ti ti-file-description me-2"></i> Printout PDF
-        </a>
-        
-        <button type="button" class="btn text-white d-inline-flex align-items-center" style="background-color: #ba9778; border-radius: 8px;" data-bs-toggle="modal" data-bs-target="#modal-tambah-produk">
-            <i class="ti ti-plus me-2"></i> Tambah Produk
-        </button>
-    </div>
-</div>
+        {{-- HEADER PAGE --}}
+        <div class="row align-items-center mb-4">
+            <div class="col-12 col-md-6 mb-3 mb-md-0">
+                <h1 class="page-title m-0" style="color: #6d4c41; font-weight: 600;">
+                    <i class="ti ti-package me-2"></i> Master Data Produk
+                </h1>
+                <div class="text-muted small mt-1">Kelola daftar koleksi kerajinan Macramé kamu di sini.</div>
+            </div>
+            
+            <div class="col-12 col-md-6 d-flex justify-content-md-end align-items-center gap-2">
+                <a href="{{ route('produk.export.excel') }}" class="btn btn-success d-inline-flex align-items-center">
+                    <i class="ti ti-file-spreadsheet me-2"></i> Export Excel
+                </a>
+                
+                <a href="{{ route('produk.export.pdf') }}" class="btn btn-danger d-inline-flex align-items-center me-md-2">
+                    <i class="ti ti-file-description me-2"></i> Printout PDF
+                </a>
+                
+                <button type="button" class="btn text-white d-inline-flex align-items-center" style="background-color: #ba9778; border-radius: 8px;" data-bs-toggle="modal" data-bs-target="#modal-tambah-produk">
+                    <i class="ti ti-plus me-2"></i> Tambah Produk
+                </button>
+            </div>
+        </div>
 
+        {{-- ALERT MESSAGES --}}
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="d-flex">
+                    <div><i class="ti ti-check me-2"></i></div>
+                    <div>{{ session('success') }}</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        {{-- DATA TABLE CARD --}}
         <div class="card" style="border-radius: 15px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
             <div class="table-responsive">
                 <table class="table card-table table-vcenter text-nowrap datatable">
@@ -64,9 +77,17 @@
                             </td>
                             <td class="text-center">
                                 <div class="btn-list flex-nowrap justify-content-center">
+                                    {{-- TOMBOL DETAIL (MATA) --}}
+                                    <button class="btn btn-sm btn-icon btn-outline-info btn-detail-produk" data-id="{{ $p->id }}">
+                                        <i class="ti ti-eye"></i>
+                                    </button>
+
+                                    {{-- TOMBOL EDIT --}}
                                     <button class="btn btn-sm btn-icon btn-outline-warning" data-bs-toggle="modal" data-bs-target="#modal-edit-{{ $p->id }}">
                                         <i class="ti ti-edit"></i>
                                     </button>
+
+                                    {{-- TOMBOL HAPUS --}}
                                     <button type="button" class="btn btn-sm btn-icon btn-outline-danger" onclick="confirmDelete({{ $p->id }}, '{{ $p->nama_produk }}')">
                                         <i class="ti ti-trash"></i>
                                     </button>
@@ -78,6 +99,7 @@
                             </td>
                         </tr>
 
+                        {{-- MODAL EDIT PRODUK --}}
                         <div class="modal modal-blur fade" id="modal-edit-{{ $p->id }}" tabindex="-1" role="dialog" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered" role="document">
                                 <div class="modal-content" style="border-radius: 15px; border: none;">
@@ -143,6 +165,51 @@
     </div>
 </div>
 
+{{-- MODAL DETAIL PRODUK --}}
+<div class="modal modal-blur fade" id="modal-detail-produk" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 15px; border: none;">
+            <div class="modal-header" style="background-color: #fffaf5; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                <h5 class="modal-title" style="color: #6d4c41;"><i class="ti ti-package me-1"></i> Detail Koleksi Produk</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="mb-3 d-flex justify-content-center">
+                    <div id="detail-produk-image-container"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label text-muted small mb-0">Nama Kerajinan</label>
+                    <div class="fw-bold fs-3" id="detail-produk-name" style="color: #6d4c41;">-</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-6 text-start">
+                        <label class="form-label text-muted small mb-0">Kategori</label>
+                        <div><span class="badge bg-blue-lt" id="detail-produk-kategori">-</span></div>
+                    </div>
+                    <div class="col-6 text-end">
+                        <label class="form-label text-muted small mb-0">Sisa Stok</label>
+                        <div><span class="badge bg-success text-white fw-bold" id="detail-produk-stok">-</span></div>
+                    </div>
+                </div>
+                <hr class="my-2" style="border-color: #fffaf5;">
+                <div class="mb-2 text-start">
+                    <label class="form-label text-muted small mb-0">Harga Jual</label>
+                    <div class="fw-bold fs-2 text-secondary" id="detail-produk-harga">-</div>
+                </div>
+                {{-- <div class="text-start">
+                    <label class="form-label text-muted small mb-0">Waktu Input Data</label>
+                    <div id="detail-produk-created" class="small text-muted">-</div>
+                </div> --}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal" style="background-color: #6d4c41; border-color: #6d4c41;">Tutup Detail</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- MODAL TAMBAH PRODUK --}}
 <div class="modal modal-blur fade" id="modal-tambah-produk" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content" style="border-radius: 15px; border: none;">
@@ -189,6 +256,51 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
+    // AJAX FETCH DETAIL PRODUK
+    document.querySelectorAll('.btn-detail-produk').forEach(button => {
+        button.addEventListener('click', function() {
+            const produkId = this.getAttribute('data-id');
+            
+            // Mengambil struktur penamaan route Laravel yang aman
+            let urlTemplate = "{{ route('produk.show', '__ID__') }}";
+            let targetUrl = urlTemplate.replace('__ID__', produkId);
+            
+            fetch(targetUrl)
+                .then(response => {
+                    if(!response.ok) throw new Error('Gagal memuat data produk.');
+                    return response.json();
+                })
+                .then(data => {
+                    // Inject data text ke elemen-elemen modal detail
+                    document.getElementById('detail-produk-name').innerText = data.nama_produk;
+                    document.getElementById('detail-produk-kategori').innerText = data.kategori;
+                    document.getElementById('detail-produk-stok').innerText = data.stok_akhir;
+                    document.getElementById('detail-produk-harga').innerText = data.harga;
+                   // document.getElementById('detail-produk-created').innerText = data.dibuat;
+                    
+                    // Logic Merender Foto atau Inisial Kotak pembungkus gambar
+                    const imgContainer = document.getElementById('detail-produk-image-container');
+                    if(data.foto_url) {
+                        imgContainer.innerHTML = `<img src="${data.foto_url}" class="border shadow-sm" style="width: 100px; height: 100px; border-radius: 12px; object-fit: cover;">`;
+                    } else {
+                        imgContainer.innerHTML = `
+                            <div class="avatar avatar-xl bg-brown-lt fw-bold border" style="width: 100px; height: 100px; border-radius: 12px; font-size: 2rem; color: #6d4c41; background-color: #fffaf5; border: 2px dashed #ba9778; display: flex; align-items: center; justify-content: center;">
+                                ${data.inisial}
+                            </div>`;
+                    }
+                    
+                    // Launch / Buka Modal Detailnya
+                    const detailModal = new bootstrap.Modal(document.getElementById('modal-detail-produk'));
+                    detailModal.show();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Terjadi kesalahan saat mengambil detail produk.');
+                });
+        });
+    });
+
+    // SWEETALERT CONFIRM DELETE
     function confirmDelete(id, name) {
         Swal.fire({
             title: 'Kamu yakin mau hapus?',

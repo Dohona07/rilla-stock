@@ -179,17 +179,18 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        // SWAL Notif Sukses Simpan/Edit/Hapus
+        // SWAL Notif Sukses Simpan/Edit/Hapus (Sudah diperbaiki format penafsirannya bby)
         @if(session('success'))
             Swal.fire({
                 icon: 'success',
                 title: 'Berhasil!',
-                text: "{{ session('success') }}",
+                text: "{!! session('success') !!}",
                 confirmButtonColor: '#6d4c41',
                 timer: 3000
             });
         @endif
 
+        // SWAL Notif Gagal / Validasi Eror
         @if($errors->any())
             Swal.fire({
                 icon: 'error',
@@ -199,7 +200,6 @@
             });
         @endif
     });
-
 
     function confirmDelete(id, name) {
         Swal.fire({

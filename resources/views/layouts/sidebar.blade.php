@@ -16,6 +16,7 @@
                     </a>
                 </li>
                 
+                @if(Auth::user()->isAdmin())
                 <li class="nav-item">
                     <div class="px-3 py-3 small fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem; color: #ba9778;">Master Data</div>
                 </li>
@@ -43,20 +44,21 @@
                         <span class="nav-link-title">Supplier</span>
                     </a>
                 </li>
+                @endif
 
-                <li class="nav-item mt-2">
+                <li class="nav-item {{ Auth::user()->isAdmin() ? 'mt-2' : '' }}">
                     <div class="px-3 py-3 small fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem; color: #ba9778;">Transaksi</div>
                 </li>
                 <li class="nav-item {{ request()->is('stok-masuk*') ? 'active' : '' }}">
                     <a class="nav-link side-link" href="{{ route('stok-masuk.index') }}">
                         <span class="nav-link-icon text-success"><i class="ti ti-circle-arrow-down"></i></span>
-                        <span class="nav-link-title" style="color: #6d4c41;">Stok Masuk</span>
+                        <span class="nav-link-title">Stok Masuk</span>
                     </a>
                 </li>
                 <li class="nav-item {{ request()->is('stok-keluar*') ? 'active' : '' }}">
                     <a class="nav-link side-link" href="{{ route('stok-keluar.index') }}">
                         <span class="nav-link-icon text-danger"><i class="ti ti-circle-arrow-up"></i></span>
-                        <span class="nav-link-title" style="color: #6d4c41;">Stok Keluar</span>
+                        <span class="nav-link-title">Stok Keluar</span>
                     </a>
                 </li>
                 
@@ -71,13 +73,14 @@
                 </li>
                 
                 @if(Auth::user()->isAdmin())
-                <li class="nav-item">
-                    <a class="nav-link side-link" href="#">
-                        <span class="nav-link-icon" style="color: #8d6e63;"><i class="ti ti-settings"></i></span>
+                <li class="nav-item {{ request()->routeIs('user.index') ? 'active' : '' }}">
+                    <a class="nav-link side-link" href="{{ route('user.index') }}">
+                        <span class="nav-link-icon" style="color: #8d6e63;"><i class="ti ti-users"></i></span>
                         <span class="nav-link-title">Manajemen User</span>
                     </a>
                 </li>
                 @endif
+
             </ul>
         </div>
     </div>
@@ -92,7 +95,8 @@
         background-color: #ba9778 !important;
         color: #ffffff !important;
     }
-    .navbar-vertical .nav-item.active .nav-link.side-link .nav-link-icon {
+    .navbar-vertical .nav-item.active .nav-link.side-link .nav-link-icon,
+    .navbar-vertical .nav-item.active .nav-link.side-link .nav-link-icon i {
         color: #ffffff !important;
     }
     .navbar-vertical .nav-item.active .nav-link.side-link .nav-link-title {

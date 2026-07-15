@@ -11,6 +11,8 @@ return [
     | framework needs to place the application's name in a notification or
     | other UI elements where an application name needs to be displayed.
     |
+    | Halaman manajemen stok aplikasi Rilla Stock.
+    |
     */
 
     'name' => env('APP_NAME', 'Laravel'),
@@ -61,7 +63,7 @@ return [
     |
     | Here you may specify the default timezone for your application, which
     | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
+    | is set to "Asia/Jakarta" untuk menyesuaikan waktu operasional lokal.
     |
     */
 
@@ -78,11 +80,11 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'id'), // Mengubah default bahasa validasi ke Indonesia
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => env('APP_FAKER_LOCALE', 'id_ID'), // Faker disesuaikan ke data Indonesia
 
     /*
     |--------------------------------------------------------------------------
